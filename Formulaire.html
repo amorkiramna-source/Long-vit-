@@ -1,0 +1,255 @@
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - Formulaire complet</title>
+    <style>
+        body {
+            Arial, sans-serif;
+            background-color: #f4f6f8;
+            0;
+            color: #333;
+        }
+
+        header {
+            background-color: #3b7575;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .form-container {
+            max-width: 550px;
+            30px auto;
+            background: white;
+            padding: 25px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        h2 {
+            0;
+            color: #2c5f2d;
+            font-size: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #3b7575;
+            font-size: 16px;
+            25px;
+            15px;
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 5px;
+        }
+
+        .form-group {
+            15px;
+        }
+
+        label {
+            display: block;
+            5px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #aaa;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+            Arial, sans-serif;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #3b7575;
+            outline: none;
+        }
+
+        .radio-group {
+            15px;
+        }
+
+        .radio-group label {
+            display: inline-block;
+            font-weight: normal;
+            15px;
+            cursor: pointer;
+        }
+
+        .radio-group input {
+            width: auto;
+            5px;
+        }
+
+        .btn-group {
+            25px;
+            display: flex;
+            gap: 10px;
+        }
+
+        button, .btn-link {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+            text-align: center;
+            color: white;
+        }
+
+        .btn-submit {
+            background-color: #1ebeb1;
+            flex: 2;
+        }
+
+        .btn-submit:hover {
+            background-color: #179c90;
+        }
+
+        .btn-reset {
+            background-color: #95a5a6;
+            flex: 1;
+        }
+
+        .btn-link {
+            background-color: #3b7575;
+            flex: 1;
+        }
+
+        .error-msg {
+            color: #c0392b;
+            font-size: 13px;
+            display: none;
+            15px;
+            background-color: #fadbd8;
+            padding: 8px;
+            border-radius: 4px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #3b7575;
+            color: white;
+            40px;
+        }
+
+        footer a {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Espace Santé</h1>
+    </header>
+
+    <div class="form-container">
+        <h2>Fiche d'inscription</h2>
+        
+        <div id="errorBox" class="error-msg">Veuillez remplir les champs obligatoires (Prénom, Nom, Email).</div>
+
+        <form id="healthForm" onsubmit="return validateForm(event)">
+            
+            <h3>Informations personnelles</h3>
+            <div class="form-group">
+                <label for="prenom">Prénom *</label>
+                <input type="text" id="prenom" name="prenom">
+            </div>
+
+            <div class="form-group">
+                <label for="nom">Nom *</label>
+                <input type="text" id="nom" name="nom">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email">
+            </div>
+
+            <div class="form-group">
+                <label for="tel">Téléphone</label>
+                <input type="tel" id="tel" name="tel">
+            </div>
+
+            <h3>Mode de vie</h3>
+            <div class="form-group">
+                <label for="activite">Niveau d'activité physique</label>
+                <select id="activite" name="activite">
+                    <option value="">-- Choisir --</option>
+                    <option value="sedentaire">Sédentaire</option>
+                    <option value="legere">Légère (1-2 fois/semaine)</option>
+                    <option value="moderee">Modérée (3-4 fois/semaine)</option>
+                    <option value="intense">Intense (5+ fois/semaine)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Tabagisme</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="tabac" value="oui"> Oui</label>
+                    <label><input type="radio" name="tabac" value="non"> Non</label>
+                    <label><input type="radio" name="tabac" value="arret"> Arrêté</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="sommeil">Heures de sommeil par nuit</label>
+                <input type="number" id="sommeil" name="sommeil" min="0" max="24">
+            </div>
+
+            <h3>Informations complémentaires</h3>
+            <div class="form-group">
+                <label for="allergies">Allergies ou maladies chroniques</label>
+                <textarea id="allergies" name="allergies" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="commentaires">Commentaires ou objectifs de santé</label>
+                <textarea id="commentaires" name="commentaires" rows="4"></textarea>
+            </div>
+
+            <div class="btn-group">
+                <button type="submit" class="btn-submit">Enregistrer</button>
+                <button type="reset" class="btn-reset">Effacer</button>
+                <a href='index.html' class="btn-link">Retour</a>
+            </div>
+        </form>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Sonté. <a href=''>Accueil</a></p>
+    </footer>
+
+    <script>
+        function validateForm(event) {
+            event.preventDefault();
+            
+            var prenom = document.getElementById("prenom").value.trim();
+            var nom = document.getElementById("nom").value.trim();
+            var email = document.getElementById("email").value.trim();
+            var errorBox = document.getElementById("errorBox");
+
+            if (prenom === "" || nom === "" || email === "") {
+                errorBox.style.display = "block";
+                return false;
+            }
+
+            errorBox.style.display = "none";
+            alert("Formulaire envoyé avec succès !");
+            return true;
+        }
+    </script>
+
+</body>
+</html>
